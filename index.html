@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Manager Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>📇 Contact Manager Pro</h1>
+            <p>Manage and message your contacts seamlessly</p>
+        </div>
+
+        <div class="card">
+            <h2 class="form-title">Add Contact</h2>
+            
+            <form id="contactForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" placeholder="Enter full name">
+                        <div class="error-message" id="nameError">Name is required</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" placeholder="Enter email address">
+                        <div class="error-message" id="emailError">Valid email is required</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" placeholder="Enter phone number">
+                    <div class="error-message" id="phoneError">Phone number is required</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <span>➕ Add Contact</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="contacts-header">
+                <h2>My Contacts</h2>
+                <span class="contact-count" id="contactCount">0</span>
+            </div>
+
+            <div class="search-bar">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="🔍 Search contacts by name or email..."
+                >
+            </div>
+
+            <div id="contactsList"></div>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>💬 Send Message</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="recipient-info">
+                    <strong>To:</strong> <span id="recipientName"></span>
+                </div>
+                <div class="form-group">
+                    <label for="messageSubject">Subject</label>
+                    <input type="text" id="messageSubject" placeholder="Enter message subject">
+                </div>
+                <div class="form-group">
+                    <label for="messageBody">Message</label>
+                    <textarea id="messageBody" rows="6" placeholder="Type your message here..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="cancelMessage">Cancel</button>
+                    <button class="btn btn-primary" id="sendMessage">
+                        <span>📤 Send Message</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
